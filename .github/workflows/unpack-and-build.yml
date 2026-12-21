@@ -1,0 +1,65 @@
+name: Unpack project and build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Unpack original project archive into repository
+        run: |
+          if [ ! -f pubspec.yaml ]; then
+            unzip -o "noobian_chat_repo (1).zip" -d .
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A -- . ':!noobian_chat_repo (1).zip'
+            if ! git diff --cached --quiet; then
+              git commit -m "Unpack Noobian Chat project files"
+              git push
+            fi
+          else
+            echo "Project files are already unpacked."
+          fi
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Generate Android platform files
+        run: flutter create --platforms=android --project-name noobian_chat .
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze project
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build APK
+        run: flutter build apk --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: noobian-chat-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
