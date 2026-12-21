@@ -1,0 +1,16 @@
+name: noobian_chat
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.4.0
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/banners/
