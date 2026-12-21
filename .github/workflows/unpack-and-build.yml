@@ -23,7 +23,7 @@ jobs:
             unzip -o "noobian_chat_repo (1).zip" -d .
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A -- . ':!noobian_chat_repo (1).zip'
+            git add -A -- . ':!noobian_chat_repo (1).zip' ':!.github/workflows/apk.yml'
             if ! git diff --cached --quiet; then
               git commit -m "Unpack Noobian Chat project files"
               git push
