@@ -49,6 +49,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Remove generated placeholder widget test
+        run: rm -f test/widget_test.dart
+
       - name: Analyze project
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
